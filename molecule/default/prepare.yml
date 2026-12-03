@@ -1,0 +1,7 @@
+---
+- name: Prepare Molecule host
+  hosts: all
+  become: true
+  gather_facts: false
+  roles:
+    - role: buluma.bootstrap
