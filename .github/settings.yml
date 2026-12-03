@@ -1,0 +1,8 @@
+---
+#
+# Ansible managed
+#
+repository:
+  description: Single-node Grafana Loki on Linux with systemd
+  homepage: https://buluma.github.io/
+  topics: loki, logging, monitoring, ansible, molecule, playbook

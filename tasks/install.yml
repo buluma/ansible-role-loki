@@ -1,10 +1,10 @@
 ---
-- name: Install Loki archive dependency
+- name: install | Install Loki archive dependency
   ansible.builtin.package:
     name: unzip
     state: present
 
-- name: Create Loki release directory
+- name: install | Create Loki release directory
   ansible.builtin.file:
     path: "/opt/loki/{{ loki_version }}"
     state: directory
@@ -12,15 +12,15 @@
     group: root
     mode: "0755"
 
-- name: Check for installed Loki release
+- name: install | Check for installed Loki release
   ansible.builtin.stat:
     path: "/opt/loki/{{ loki_version }}/loki"
   register: loki_installed_release
 
-- name: Download and install Loki binary
+- name: install | Download and install Loki binary
   when: not loki_installed_release.stat.exists and not ansible_check_mode
   block:
-    - name: Download verified Loki archive
+    - name: install | Download verified Loki archive
       ansible.builtin.get_url:
         url: "{{ loki_release_url }}/loki-linux-{{ loki_release_arch }}.zip"
         checksum: "sha256:{{ loki_release_url }}/SHA256SUMS"
@@ -29,7 +29,7 @@
         group: root
         mode: "0644"
 
-    - name: Extract Loki binary
+    - name: install | Extract Loki binary
       ansible.builtin.unarchive:
         src: "/opt/loki/{{ loki_version }}/loki-linux-{{ loki_release_arch }}.zip"
         dest: "/opt/loki/{{ loki_version }}"
@@ -38,7 +38,7 @@
         group: root
         mode: "0755"
 
-    - name: Install Loki binary at a stable path within the release
+    - name: install | Install Loki binary at a stable path within the release
       ansible.builtin.copy:
         src: "/opt/loki/{{ loki_version }}/loki-linux-{{ loki_release_arch }}"
         dest: "/opt/loki/{{ loki_version }}/loki"
@@ -47,7 +47,7 @@
         group: root
         mode: "0755"
 
-    - name: Remove installation artifacts
+    - name: install | Remove installation artifacts
       ansible.builtin.file:
         path: "/opt/loki/{{ loki_version }}/loki-linux-{{ loki_release_arch }}{{ item }}"
         state: absent

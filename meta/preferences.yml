@@ -1,0 +1,5 @@
+---
+generate_readme: false
+platforms:
+  - name: Fedora
+    versions: ["44"]
