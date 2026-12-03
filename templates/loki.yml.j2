@@ -1,0 +1,2 @@
+# {{ ansible_managed }}
+{{ loki_config_defaults | combine(loki_config_overrides, recursive=true) | to_nice_yaml(indent=2) }}

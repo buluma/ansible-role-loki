@@ -1,0 +1,14 @@
+---
+sources:
+  smoke:
+    type: stdin
+sinks:
+  loki:
+    type: loki
+    inputs:
+      - smoke
+    endpoint: http://127.0.0.1:3100
+    labels:
+      job: ansible-loki-smoke
+    encoding:
+      codec: text

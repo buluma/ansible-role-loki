@@ -1,0 +1,26 @@
+---
+- name: Converge disposable Loki host
+  hosts: all
+  become: true
+  roles:
+    - role: ansible-role-loki
+  tasks:
+    - name: Read Loki systemd properties
+      ansible.builtin.systemd_service:
+        name: loki
+      register: loki_systemd
+
+    - name: Verify Loki systemd state
+      ansible.builtin.assert:
+        that:
+          - loki_systemd.status.ActiveState == ('active' if loki_service_state == 'started' else 'inactive')
+          - loki_systemd.status.UnitFileState == ('enabled' if loki_service_enabled | bool else 'disabled')
+
+    - name: Wait for Loki readiness
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ loki_http_port }}/ready"
+      register: loki_ready
+      until: loki_ready.status == 200
+      retries: 30
+      delay: 2
+      when: loki_service_state == 'started'

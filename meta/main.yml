@@ -1,0 +1,14 @@
+---
+dependencies: []
+galaxy_info:
+  author: buluma
+  company: ShadowNet
+  description: Single-node Grafana Loki on Linux with systemd
+  license: Apache-2.0
+  min_ansible_version: "2.19"
+  namespace: buluma
+  role_name: loki
+  galaxy_tags:
+    - loki
+    - logging
+    - monitoring

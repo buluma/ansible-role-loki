@@ -1,0 +1,14 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Grafana Loki
+After=network.target
+
+[Service]
+User=loki
+Group=loki
+WorkingDirectory={{ loki_data_dir }}
+ExecStart=/opt/loki/{{ loki_version }}/loki "-config.file={{ loki_config_dir }}/loki.yml"
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
